@@ -26,12 +26,16 @@ public class DefaultTeleMode extends PeriodicOpMode {
 
   @Override
   public void periodic() {
-    if(userControls.getGamepad(0).getSouthFaceButton()){
-robot.motor2.setAbsolutePosition(userControls.getGamepad(0).getRightY(), true);
-    
+    if(userControls.getGamepad(0).getSouthFaceButtonPressed()){
+      robot.robotClaw.closeClaw();
+    }
+    else if(userControls.getGamepad(0).getEastFaceButtonPressed()){
+      robot.robotClaw.openClaw();
+    }
+    if (robot.robotClaw.getClawState() == claw.clawState.OPEN){
+      SmartDashboard.putString("ClawState", "Open");
     }else{
-      robot.motor2.setThrottle(userControls.getGamepad(0).getLeftY());
+      SmartDashboard.putString("ClawState", "Closed");
     }
-    SmartDashboard.putNumber("joystickValue", userControls.getGamepad(0).getLeftY());
-    }
+  }
 }

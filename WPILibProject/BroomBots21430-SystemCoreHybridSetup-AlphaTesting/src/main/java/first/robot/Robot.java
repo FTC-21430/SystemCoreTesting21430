@@ -10,6 +10,7 @@ import org.wpilib.framework.OpModeRobot;
 import org.wpilib.hardware.expansionhub.ExpansionHubMotor;
 import org.wpilib.hardware.expansionhub.ExpansionHubServo;
 import org.wpilib.hardware.hal.CANBusMap;
+import first.robot.claw;
 
 import com.revrobotics.spark.A301;
 
@@ -19,8 +20,7 @@ import com.revrobotics.spark.A301;
  */
 @UserControlsInstance(DefaultUserControls.class)
 public class Robot extends OpModeRobot {
-  public final A301 motor1 = new A301(CANBusMap.CAN_D0);
-  public final A301 motor2 = new A301(CANBusMap.CAN_D1);
+  public claw robotClaw = new claw(CANBusMap.CAN_D0);
   
   /** Called once at the beginning of the robot program. - INIT */
   public Robot() {}
