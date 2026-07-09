@@ -7,8 +7,8 @@ import com.revrobotics.spark.A301;
 public class claw{
     private final A301 clawMotor;
     private clawState currentState = clawState.OPEN;
-    private double openPosition = 0;
-    private double closedPosition = 0.4;
+    private double openPosition = -10.75;
+    private double closedPosition = -25.125;
 
     public static enum clawState {
         OPEN,
@@ -22,11 +22,11 @@ public class claw{
     }
     public void openClaw(){
         currentState = clawState.OPEN;
-        clawMotor.setAbsolutePosition(openPosition, false);
+        clawMotor.setAbsolutePosition(degreesToA301Rotations(openPosition), false);
     }
     public void closeClaw(){
         currentState = clawState.CLOSED;
-        clawMotor.setAbsolutePosition(closedPosition,false);
+        clawMotor.setAbsolutePosition(degreesToA301Rotations(closedPosition),false);
     }
     public void setClawState(clawState state){
         switch (state) {
@@ -39,7 +39,7 @@ public class claw{
         }
     }
     private double degreesToA301Rotations(double degrees){
-        return degrees * (1/360);
+        return degrees * (1/360.0);
     }
 
 
